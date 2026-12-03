@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, X, ExternalLink } from "lucide-react";
 import { projects, type Project } from "@/lib/projects";
@@ -128,16 +129,19 @@ export default function Projects({ locale }: { locale: Locale }) {
               onClick={() => setSelected(project)}
               initial={{ opacity: 0, y: 40, scale: 0.96 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.6, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
-              viewport={{ once: true }}
+              // Demora solo por columna: cada fila entra al llegar a ella, sin huecos vacíos.
+              transition={{ duration: 0.6, delay: (index % 2) * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true, amount: 0.2 }}
               className="group block cursor-pointer text-left w-full"
             >
               {/* Image thumbnail */}
-              <div className="rounded-2xl overflow-hidden bg-[#1a1a1a] aspect-[16/10] mb-4 border border-white/[0.06]">
-                <img
+              <div className="relative rounded-2xl overflow-hidden bg-[#1a1a1a] aspect-[16/10] mb-4 border border-white/[0.06]">
+                <Image
                   src={project.image}
                   alt={project.title[locale]}
-                  className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-500 ease-out"
+                  fill
+                  sizes="(min-width: 1152px) 560px, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover object-top group-hover:scale-[1.04] transition-transform duration-500 ease-out"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.style.display = "none";
@@ -235,10 +239,13 @@ export default function Projects({ locale }: { locale: Locale }) {
 
               {/* Imagen — arriba en móvil, columna izquierda en escritorio */}
               <div className="relative shrink-0 overflow-hidden bg-gradient-to-br from-[#181818] to-[#0e0e0e] aspect-[16/10] lg:aspect-auto lg:w-[52%] lg:h-auto flex items-center justify-center p-3 sm:p-4 lg:p-6 rounded-t-3xl lg:rounded-t-none lg:rounded-l-3xl border-b lg:border-b-0 lg:border-r border-white/[0.06]">
-                <img
+                <Image
                   src={selected.image}
                   alt={selected.title[locale]}
-                  className="max-w-full max-h-full object-contain rounded-lg shadow-2xl ring-1 ring-white/10"
+                  width={1600}
+                  height={900}
+                  sizes="(min-width: 1024px) 520px, 100vw"
+                  className="w-auto h-auto max-w-full max-h-full object-contain rounded-lg shadow-2xl ring-1 ring-white/10"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.style.display = "none";

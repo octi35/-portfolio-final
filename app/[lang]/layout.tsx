@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { DM_Sans, Cormorant_Garamond } from "next/font/google";
 import ParticlesBackground from "@/components/ParticlesBackground";
 import PageLoader from "@/components/PageLoader";
-import { locales, isLocale, type Locale } from "@/lib/i18n";
+import { locales, isLocale, homePath, type Locale } from "@/lib/i18n";
+import { siteUrl } from "@/lib/site";
 import "../globals.css";
 
 const dmSans = DM_Sans({
@@ -50,11 +51,28 @@ export async function generateMetadata({
     description: descriptions[lang],
     keywords: keywords[lang],
     authors: [{ name: "Octavio Fakiani" }],
+    metadataBase: new URL(siteUrl),
+    alternates: {
+      canonical: homePath[lang],
+      languages: {
+        es: homePath.es,
+        en: homePath.en,
+        "x-default": homePath.es,
+      },
+    },
     openGraph: {
       title,
       description: descriptions[lang],
       type: "website",
+      url: homePath[lang],
+      siteName: "Octavio Fakiani",
       locale: lang === "es" ? "es_AR" : "en_US",
+      alternateLocale: lang === "es" ? "en_US" : "es_AR",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: descriptions[lang],
     },
   };
 }

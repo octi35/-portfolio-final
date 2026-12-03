@@ -92,7 +92,7 @@ export const projects: Project[] = [
     status: "Deployed",
     tech: "Three.js, React, React Three Fiber, GSAP, WebGL, Framer Motion, Tailwind CSS",
     image: "/images/aura.png",
-    demoUrl: "https://3dwebscroll-5h1e9onx6-octi35s-projects.vercel.app",
+    demoUrl: "https://3dwebscroll.vercel.app",
     repoUrl: "#",
   },
   {

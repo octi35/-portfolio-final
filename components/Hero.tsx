@@ -20,7 +20,7 @@ const copy = {
       "Full Stack Developer con más de 3 años construyendo aplicaciones web a medida, APIs REST e integraciones de IA con React, Node.js y C#/.NET sobre SQL Server y PostgreSQL. Experiencia remota con equipos de Estados Unidos e India.",
     badges: ["Inglés B2 / C1", "Remoto — US & Asia", "Disponible para freelance"],
     downloadCv: "Descargar CV",
-    cvPath: "/documents/CV_Octavio_Fakiani_v3.docx",
+    cvPath: "/documents/CV_Octavio_Fakiani_v3.pdf",
   },
   en: {
     greeting: "Hi, I'm Octavio Fakiani",
@@ -28,7 +28,7 @@ const copy = {
       "Full Stack Developer with 3+ years building custom web applications, REST APIs and AI integrations with React, Node.js and C#/.NET on SQL Server and PostgreSQL. Remote experience with teams in the United States and India.",
     badges: ["English B2 / C1", "Remote — US & Asia", "Available for freelance"],
     downloadCv: "Download CV",
-    cvPath: "/documents/CV_Octavio_Fakiani_v3_EN.docx",
+    cvPath: "/documents/CV_Octavio_Fakiani_v3_EN.pdf",
   },
 };
 

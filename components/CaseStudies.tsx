@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { caseStudies, type CaseStudy } from "@/lib/caseStudies";
@@ -242,10 +243,13 @@ function CaseStudyCard({ study, locale }: { study: CaseStudy; locale: Locale }) 
       {/* Cabecera del proyecto */}
       <div className="flex flex-col lg:flex-row">
         <div className="relative shrink-0 overflow-hidden bg-gradient-to-br from-[#181818] to-[#0e0e0e] aspect-[16/10] lg:aspect-auto lg:w-[44%] flex items-center justify-center p-4 sm:p-6 border-b lg:border-b-0 lg:border-r border-white/[0.06]">
-          <img
+          <Image
             src={study.image}
             alt={study.name}
-            className="max-w-full max-h-full object-contain rounded-lg shadow-2xl ring-1 ring-white/10"
+            width={1600}
+            height={900}
+            sizes="(min-width: 1024px) 560px, 100vw"
+            className="w-auto h-auto max-w-full max-h-full object-contain rounded-lg shadow-2xl ring-1 ring-white/10"
             onError={(e) => {
               (e.target as HTMLImageElement).style.display = "none";
             }}
