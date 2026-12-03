@@ -29,14 +29,15 @@ export default function Navbar({ locale }: { locale: Locale }) {
 
       if (nearBottom) { setActive("contact"); return; }
 
+      // La sección activa es la última cuyo inicio ya pasó por la mitad de la pantalla.
+      // Así "Sobre mí" sigue activo en trayectoria, certificaciones e idiomas (que no tienen id propio).
       const mid = window.scrollY + window.innerHeight / 2;
+      let current = navItems[0].id;
       for (const { id } of navItems) {
         const el = document.getElementById(id);
-        if (el && mid >= el.offsetTop && mid < el.offsetTop + el.offsetHeight) {
-          setActive(id);
-          break;
-        }
+        if (el && el.getBoundingClientRect().top + window.scrollY <= mid) current = id;
       }
+      setActive(current);
     };
 
     onScroll();
@@ -52,8 +53,8 @@ export default function Navbar({ locale }: { locale: Locale }) {
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         className={`pointer-events-auto flex items-center transition-all duration-500 ease-in-out ${
           scrolled
-            ? "gap-1 w-auto bg-[#161616]/90 border border-white/10 rounded-full px-2 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.6)] backdrop-blur-xl"
-            : "gap-1 sm:gap-2 w-full max-w-2xl justify-center bg-white/[0.04] border border-white/[0.08] rounded-2xl px-2 sm:px-4 py-2 sm:py-3 backdrop-blur-md"
+            ? "gap-1 w-auto bg-[#141414]/85 border border-white/10 rounded-full px-2 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_12px_40px_rgba(0,0,0,0.65)] backdrop-blur-xl backdrop-saturate-150"
+            : "gap-1 sm:gap-2 w-full max-w-2xl justify-center bg-white/[0.035] border border-white/[0.08] rounded-full px-2 sm:px-3 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl"
         }`}
       >
         {navItems.map(({ id, label: labels, icon: Icon, href }) => {
@@ -74,7 +75,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
               {isActive && (
                 <motion.span
                   layoutId="pill"
-                  className="absolute inset-0 rounded-full bg-white"
+                  className="absolute inset-0 rounded-full bg-white shadow-[0_4px_20px_-4px_rgba(255,255,255,0.4)]"
                   transition={{ type: "spring", stiffness: 400, damping: 32 }}
                 />
               )}

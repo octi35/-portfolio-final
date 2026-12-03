@@ -33,7 +33,7 @@ export default async function Home({
       <LanguagesSoftSkills locale={lang} />
       <Projects locale={lang} />
       <Contact locale={lang} />
-      <Footer />
+      <Footer locale={lang} />
       <WhatsAppButton locale={lang} />
     </main>
   );

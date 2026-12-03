@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { DM_Sans, Cormorant_Garamond } from "next/font/google";
 import ParticlesBackground from "@/components/ParticlesBackground";
 import PageLoader from "@/components/PageLoader";
+import AmbientEffects from "@/components/ui/AmbientEffects";
 import { locales, isLocale, homePath, type Locale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site";
 import "../globals.css";
@@ -91,6 +92,7 @@ export default async function RootLayout({
     <html lang={lang}>
       <body className={`${dmSans.variable} ${cormorant.variable} antialiased`}>
         <PageLoader />
+        <AmbientEffects />
         <ParticlesBackground />
         {children}
       </body>

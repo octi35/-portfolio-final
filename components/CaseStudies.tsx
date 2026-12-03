@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import SectionHeading, { Accent } from "@/components/ui/SectionHeading";
 import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { caseStudies, type CaseStudy } from "@/lib/caseStudies";
@@ -10,7 +11,8 @@ import type { Locale } from "@/lib/i18n";
 const copy = {
   es: {
     eyebrow: "Case studies",
-    title: "Detrás de los proyectos",
+    titleA: "Detrás de los",
+    titleB: "proyectos",
     intro:
       "El problema real del cliente, las decisiones que tomé antes de escribir una línea de código y qué pasó después. Tocá cada paso para desplegarlo.",
     liveProject: "Ver el proyecto en vivo",
@@ -28,7 +30,8 @@ const copy = {
   },
   en: {
     eyebrow: "Case studies",
-    title: "Behind the projects",
+    titleA: "Behind the",
+    titleB: "projects",
     intro:
       "The client's real problem, the decisions I made before writing a single line of code, and what happened next. Tap each step to expand it.",
     liveProject: "See the live project",
@@ -238,7 +241,7 @@ function CaseStudyCard({ study, locale }: { study: CaseStudy; locale: Locale }) 
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -16 }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="rounded-3xl border border-white/[0.08] bg-white/[0.02] overflow-hidden"
+      className="surface rounded-3xl overflow-hidden"
     >
       {/* Cabecera del proyecto */}
       <div className="flex flex-col lg:flex-row">
@@ -332,35 +335,13 @@ export default function CaseStudies({ locale }: { locale: Locale }) {
   return (
     <div className="mt-16 sm:mt-20">
       {/* Header */}
-      <div className="mb-6 sm:mb-8">
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          viewport={{ once: true }}
-          className="text-gray-500 text-sm font-medium tracking-[0.2em] uppercase mb-3"
-        >
-          {t.eyebrow}
-        </motion.p>
-        <motion.h3
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          viewport={{ once: true }}
-          className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight"
-        >
-          {t.title}
-        </motion.h3>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-          viewport={{ once: true }}
-          className="text-gray-400 text-[15px] sm:text-base leading-relaxed mt-4 max-w-3xl"
-        >
-          {t.intro}
-        </motion.p>
-      </div>
+      <SectionHeading
+        as="h3"
+        eyebrow={t.eyebrow}
+        title={<>{t.titleA} <Accent>{t.titleB}</Accent></>}
+        description={t.intro}
+        className="mb-8 sm:mb-10"
+      />
 
       {/* Selector — aparece cuando hay más de un case study */}
       {caseStudies.length > 1 && (

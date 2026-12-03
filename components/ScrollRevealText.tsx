@@ -13,14 +13,21 @@ function Word({
   word,
   progress,
   range,
+  accent,
 }: {
   word: string;
   progress: MotionValue<number>;
   range: [number, number];
+  accent: boolean;
 }) {
-  const opacity = useTransform(progress, range, [0.15, 1]);
+  const opacity = useTransform(progress, range, [0.12, 1]);
   return (
-    <motion.span style={{ opacity }} className="inline-block mr-[0.3em]">
+    <motion.span
+      style={{ opacity }}
+      className={`inline-block mr-[0.28em] ${
+        accent ? "font-serif italic font-normal text-gray-200 text-[1.12em]" : ""
+      }`}
+    >
       {word}
     </motion.span>
   );
@@ -28,6 +35,8 @@ function Word({
 
 export default function ScrollRevealText({ locale }: { locale: Locale }) {
   const words = sentences[locale].split(" ");
+  // La primera oración ("Del problema a la solución.") va en serif itálica, como titular.
+  const firstSentenceEnd = words.findIndex((w) => w.endsWith("."));
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -40,8 +49,8 @@ export default function ScrollRevealText({ locale }: { locale: Locale }) {
       ref={containerRef}
       className="py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-8"
     >
-      <div className="max-w-4xl mx-auto">
-        <p className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-snug tracking-tight text-center">
+      <div className="max-w-5xl mx-auto">
+        <p className="text-[26px] sm:text-4xl lg:text-[44px] font-semibold text-white leading-[1.25] tracking-[-0.02em] text-center text-balance">
           {words.map((word, i) => {
             const start = i / words.length;
             const end = Math.min((i + 1.5) / words.length, 1);
@@ -51,6 +60,7 @@ export default function ScrollRevealText({ locale }: { locale: Locale }) {
                 word={word}
                 progress={scrollYProgress}
                 range={[start, end]}
+                accent={i <= firstSentenceEnd}
               />
             );
           })}

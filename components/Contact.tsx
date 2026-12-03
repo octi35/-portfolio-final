@@ -2,18 +2,20 @@
 
 import { useState, FormEvent } from "react";
 import { motion } from "framer-motion";
-import { Send, MapPin } from "lucide-react";
+import { Send, MapPin, Mail, Linkedin, ArrowUpRight } from "lucide-react";
 import dynamic from "next/dynamic";
 import type { Locale } from "@/lib/i18n";
+import SectionHeading, { Accent } from "@/components/ui/SectionHeading";
 
 const ContactScene3D = dynamic(() => import("./ContactScene3D"), { ssr: false });
 
 const copy = {
   es: {
-    eyebrow: "Hablemos",
-    title: "Contacto",
-    intro: "¿Tienes una pregunta o un proyecto en mente? No dudes en contactarme.",
-    location: "Ubicación:",
+    eyebrow: "Contacto",
+    titleA: "Hablemos de tu",
+    titleB: "proyecto",
+    intro: "¿Tenés un proyecto, una vacante o una idea? Escribime y te respondo a la brevedad.",
+    location: "Ubicación",
     name: "Nombre",
     namePlaceholder: "Tu nombre",
     email: "Email",
@@ -28,10 +30,11 @@ const copy = {
     connectionError: "Error de conexión. Por favor intenta nuevamente.",
   },
   en: {
-    eyebrow: "Let's talk",
-    title: "Contact",
-    intro: "Have a question or a project in mind? Feel free to reach out.",
-    location: "Location:",
+    eyebrow: "Contact",
+    titleA: "Let's build",
+    titleB: "together",
+    intro: "Have a project, an open role or an idea? Drop me a line and I'll get back to you soon.",
+    location: "Location",
     name: "Name",
     namePlaceholder: "Your name",
     email: "Email",
@@ -135,34 +138,45 @@ const Contact = ({ locale }: { locale: Locale }) => {
             className="space-y-6"
           >
             <div>
-              <motion.p
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                viewport={{ once: true }}
-                className="text-gray-400 text-sm font-medium mb-2"
-              >
-                {t.eyebrow}
-              </motion.p>
-              <motion.h2
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-                viewport={{ once: true }}
-                className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-6"
-              >
-                {t.title}
-              </motion.h2>
-              <p className="text-gray-400 text-base sm:text-lg leading-relaxed mb-8">
-                {t.intro}
-              </p>
+              <SectionHeading
+                index="06"
+                eyebrow={t.eyebrow}
+                title={<>{t.titleA} <Accent>{t.titleB}</Accent></>}
+                description={t.intro}
+                className="mb-10"
+              />
               
-              <div className="flex items-start gap-3 text-gray-300">
-                <MapPin className="w-5 h-5 text-white mt-1 flex-shrink-0" />
-                <div>
-                  <p className="text-sm font-medium text-gray-400">{t.location}</p>
-                  <p className="text-white">Córdoba, Argentina</p>
-                </div>
+              <div className="space-y-3">
+                {[
+                  { icon: Mail, label: "Email", value: "octifaki@gmail.com", href: "mailto:octifaki@gmail.com" },
+                  { icon: Linkedin, label: "LinkedIn", value: "Octavio Fakiani", href: "https://www.linkedin.com/in/octavio-fakiani-6662b5274/" },
+                  { icon: MapPin, label: t.location, value: locale === "es" ? "Córdoba, Argentina · Remoto" : "Córdoba, Argentina · Remote", href: undefined },
+                ].map((item) => {
+                  const inner = (
+                    <>
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-gray-300 transition-colors group-hover:bg-white group-hover:text-black">
+                        <item.icon className="h-[18px] w-[18px]" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-xs uppercase tracking-[0.18em] text-gray-500">{item.label}</span>
+                        <span className="block truncate text-[15px] text-white">{item.value}</span>
+                      </span>
+                      {item.href && (
+                        <ArrowUpRight className="h-4 w-4 text-gray-600 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+                      )}
+                    </>
+                  );
+                  const cls = "surface spotlight group flex items-center gap-4 rounded-2xl px-4 py-3.5";
+                  return item.href ? (
+                    <a key={item.label} href={item.href} target={item.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className={cls}>
+                      {inner}
+                    </a>
+                  ) : (
+                    <div key={item.label} className={cls}>
+                      {inner}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </motion.div>
@@ -175,12 +189,12 @@ const Contact = ({ locale }: { locale: Locale }) => {
             viewport={{ once: true }}
             className="space-y-6"
           >
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="surface rounded-3xl p-6 sm:p-8 space-y-5">
               {/* Name Field */}
               <div>
                 <label
                   htmlFor="name"
-                  className="block text-sm font-medium text-gray-400 mb-2"
+                  className="block text-xs font-medium uppercase tracking-[0.18em] text-gray-500 mb-2.5"
                 >
                   {t.name}
                 </label>
@@ -191,7 +205,7 @@ const Contact = ({ locale }: { locale: Locale }) => {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 rounded-lg bg-transparent border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-white transition-all duration-300"
+                  className="w-full px-4 py-3.5 rounded-xl bg-black/30 border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-white/40 focus:bg-black/50 focus:ring-4 focus:ring-white/[0.04] transition-all duration-300"
                   placeholder={t.namePlaceholder}
                 />
               </div>
@@ -200,7 +214,7 @@ const Contact = ({ locale }: { locale: Locale }) => {
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-sm font-medium text-gray-400 mb-2"
+                  className="block text-xs font-medium uppercase tracking-[0.18em] text-gray-500 mb-2.5"
                 >
                   {t.email}
                 </label>
@@ -211,7 +225,7 @@ const Contact = ({ locale }: { locale: Locale }) => {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 rounded-lg bg-transparent border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-white transition-all duration-300"
+                  className="w-full px-4 py-3.5 rounded-xl bg-black/30 border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-white/40 focus:bg-black/50 focus:ring-4 focus:ring-white/[0.04] transition-all duration-300"
                   placeholder={t.emailPlaceholder}
                 />
               </div>
@@ -220,7 +234,7 @@ const Contact = ({ locale }: { locale: Locale }) => {
               <div>
                 <label
                   htmlFor="message"
-                  className="block text-sm font-medium text-gray-400 mb-2"
+                  className="block text-xs font-medium uppercase tracking-[0.18em] text-gray-500 mb-2.5"
                 >
                   {t.message}
                 </label>
@@ -231,7 +245,7 @@ const Contact = ({ locale }: { locale: Locale }) => {
                   onChange={handleChange}
                   required
                   rows={5}
-                  className="w-full px-4 py-3 rounded-lg bg-transparent border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-white transition-all duration-300 resize-none"
+                  className="w-full px-4 py-3.5 rounded-xl bg-black/30 border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-white/40 focus:bg-black/50 focus:ring-4 focus:ring-white/[0.04] transition-all duration-300 resize-none"
                   placeholder={t.messagePlaceholder}
                 />
               </div>
@@ -243,12 +257,12 @@ const Contact = ({ locale }: { locale: Locale }) => {
                   disabled={isSubmitted || isLoading}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className={`w-full flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium transition-all duration-300 ${
+                  className={`w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-semibold transition-all duration-300 ${
                     isSubmitted
                       ? "bg-green-600 text-white cursor-not-allowed"
                       : isLoading
                       ? "bg-gray-300 text-black cursor-wait"
-                      : "bg-white hover:bg-gray-200 text-black"
+                      : "bg-white hover:bg-gray-100 text-black shadow-[0_10px_40px_-10px_rgba(255,255,255,0.35)]"
                   }`}
                 >
                   {isSubmitted ? (

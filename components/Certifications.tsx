@@ -3,11 +3,12 @@
 import { motion } from "framer-motion";
 import { Award } from "lucide-react";
 import { certifications } from "@/lib/certifications";
+import SectionHeading, { Accent } from "@/components/ui/SectionHeading";
 import { localize, type Locale } from "@/lib/i18n";
 
 const copy = {
-  es: { eyebrow: "Formación", title: "Certificaciones" },
-  en: { eyebrow: "Training", title: "Certifications" },
+  es: { eyebrow: "Formación", titleA: "Aprendizaje", titleB: "continuo" },
+  en: { eyebrow: "Certifications", titleA: "Always", titleB: "learning" },
 };
 
 export default function Certifications({ locale }: { locale: Locale }) {
@@ -17,26 +18,12 @@ export default function Certifications({ locale }: { locale: Locale }) {
     <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="mb-14 sm:mb-16">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            viewport={{ once: true }}
-            className="text-gray-500 text-sm font-medium tracking-[0.2em] uppercase mb-3"
-          >
-            {t.eyebrow}
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            viewport={{ once: true }}
-            className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white"
-          >
-            {t.title}
-          </motion.h2>
-        </div>
+        <SectionHeading
+          index="03"
+          eyebrow={t.eyebrow}
+          title={<>{t.titleA} <Accent>{t.titleB}</Accent></>}
+          className="mb-12 sm:mb-16"
+        />
 
         {/* Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -48,13 +35,13 @@ export default function Certifications({ locale }: { locale: Locale }) {
               transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
               viewport={{ once: true }}
               whileHover={{ y: -6, scale: 1.01 }}
-              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm transition-colors duration-300 hover:border-white/25 hover:bg-white/[0.05]"
+              className="surface spotlight group relative overflow-hidden rounded-2xl p-6 sm:p-7 backdrop-blur-sm"
             >
               {/* Top accent line */}
               <span className="absolute inset-x-0 top-0 h-px scale-x-0 bg-gradient-to-r from-transparent via-white/60 to-transparent transition-transform duration-500 group-hover:scale-x-100" />
 
               {/* Big faded index */}
-              <span className="pointer-events-none absolute -right-2 -top-4 text-7xl font-bold text-white/[0.04] select-none">
+              <span className="pointer-events-none absolute -right-2 -top-4 font-serif italic text-8xl text-white/[0.04] select-none">
                 {String(cert.id).padStart(2, "0")}
               </span>
 

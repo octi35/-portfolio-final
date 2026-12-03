@@ -4,12 +4,14 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Briefcase, GraduationCap, MapPin, Calendar, Globe } from "lucide-react";
 import { timelineData } from "@/lib/timeline";
+import SectionHeading, { Accent } from "@/components/ui/SectionHeading";
 import { localize, type Locale } from "@/lib/i18n";
 
 const copy = {
   es: {
     eyebrow: "Mi recorrido",
-    title: "Mi Trayectoria",
+    titleA: "Mi",
+    titleB: "trayectoria",
     experience: "Experiencia",
     education: "Educación",
     current: "Actualidad",
@@ -17,7 +19,8 @@ const copy = {
   },
   en: {
     eyebrow: "My path",
-    title: "My Journey",
+    titleA: "My",
+    titleB: "journey",
     experience: "Experience",
     education: "Education",
     current: "Current",
@@ -40,26 +43,13 @@ export default function Timeline({ locale }: { locale: Locale }) {
     <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto">
         {/* Header */}
-        <div className="mb-10 sm:mb-16 text-center">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            viewport={{ once: true }}
-            className="text-gray-500 text-sm font-medium tracking-[0.2em] uppercase mb-3"
-          >
-            {t.eyebrow}
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            viewport={{ once: true }}
-            className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white"
-          >
-            {t.title}
-          </motion.h2>
-        </div>
+        <SectionHeading
+          index="02"
+          align="center"
+          eyebrow={t.eyebrow}
+          title={<>{t.titleA} <Accent>{t.titleB}</Accent></>}
+          className="mb-10 sm:mb-16"
+        />
 
         {/* Timeline */}
         <div ref={containerRef} className="relative">
@@ -88,9 +78,9 @@ export default function Timeline({ locale }: { locale: Locale }) {
                   {/* Node */}
                   <div className="absolute left-6 top-1 z-10 -translate-x-1/2">
                     <div
-                      className={`flex h-12 w-12 items-center justify-center rounded-full border-2 bg-[#0a0a0a] transition-colors ${
+                      className={`flex h-12 w-12 items-center justify-center rounded-full border bg-[#0c0c0c] shadow-[0_0_0_6px_#0a0a0a,inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors ${
                         isExp
-                          ? "border-white/60 text-white"
+                          ? "border-white/40 text-white"
                           : "border-white/25 text-gray-400"
                       }`}
                     >
@@ -99,7 +89,7 @@ export default function Timeline({ locale }: { locale: Locale }) {
                   </div>
 
                   {/* Card */}
-                  <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-6 backdrop-blur-sm transition-colors duration-300 hover:border-white/25 hover:bg-white/[0.05]">
+                  <div className="surface spotlight group relative overflow-hidden rounded-2xl p-5 sm:p-7 backdrop-blur-sm">
                     {/* Top accent line */}
                     <span className="absolute inset-x-0 top-0 h-px scale-x-0 bg-gradient-to-r from-transparent via-white/60 to-transparent transition-transform duration-500 group-hover:scale-x-100" />
 
@@ -122,7 +112,7 @@ export default function Timeline({ locale }: { locale: Locale }) {
                     </div>
 
                     {/* Title + org */}
-                    <h3 className="text-lg font-semibold text-white leading-snug">
+                    <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-white leading-snug">
                       {localize(item.title, locale)}
                     </h3>
                     <p className="mt-0.5 text-sm font-medium text-gray-300">

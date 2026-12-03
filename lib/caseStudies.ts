@@ -30,7 +30,7 @@ export const caseStudies: CaseStudy[] = [
     name: "Opero",
     stack: ["React", "TypeScript", ".NET / C#", "SQL Server", "n8n", "REST API"],
     demoUrl: "https://opero-henna.vercel.app/",
-    image: "/images/Opero.png",
+    image: "/images/opero.jpg",
 
     content: {
       es: {

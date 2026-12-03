@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Code2, Bot, Building2, Lightbulb, ArrowRight } from "lucide-react";
+import SectionHeading, { Accent } from "@/components/ui/SectionHeading";
 import { localize, type Locale, type Localized, type Translatable } from "@/lib/i18n";
 
 interface ServiceItem {
@@ -104,8 +105,8 @@ const services: ServiceItem[] = [
 ];
 
 const copy = {
-  es: { eyebrow: "Servicios", title: "¿Qué hago?" },
-  en: { eyebrow: "Services", title: "What I Do" },
+  es: { eyebrow: "Servicios", titleA: "Lo que", titleB: "hago" },
+  en: { eyebrow: "Services", titleA: "What I", titleB: "do" },
 };
 
 export default function WhatIDo({ locale }: { locale: Locale }) {
@@ -119,29 +120,16 @@ export default function WhatIDo({ locale }: { locale: Locale }) {
     <section id="sobre-mi" className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="mb-10 sm:mb-14 text-center">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            viewport={{ once: true }}
-            className="text-gray-500 text-sm font-medium tracking-[0.2em] uppercase mb-3"
-          >
-            {t.eyebrow}
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            viewport={{ once: true }}
-            className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white"
-          >
-            {t.title}
-          </motion.h2>
-        </div>
+        <SectionHeading
+          index="01"
+          align="center"
+          eyebrow={t.eyebrow}
+          title={<>{t.titleA} <Accent>{t.titleB}</Accent></>}
+          className="mb-10 sm:mb-14"
+        />
 
         {/* ── MOBILE layout: accordion (hidden on lg+) ── */}
-        <div className="lg:hidden divide-y divide-white/[0.08] border border-white/[0.08] rounded-2xl overflow-hidden">
+        <div className="surface lg:hidden divide-y divide-white/[0.08] rounded-2xl overflow-hidden">
           {services.map((service, index) => {
             const isOpen = service.id === mobileOpen;
             const Icon = service.icon;
@@ -225,7 +213,7 @@ export default function WhatIDo({ locale }: { locale: Locale }) {
                   {isActive && (
                     <motion.span
                       layoutId="activeService"
-                      className="absolute inset-0 rounded-xl border border-white/20 bg-white/[0.06]"
+                      className="absolute inset-0 rounded-2xl border border-white/15 bg-gradient-to-r from-white/[0.08] to-white/[0.02] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
                       transition={{ type: "spring", stiffness: 400, damping: 34 }}
                     />
                   )}
@@ -260,8 +248,8 @@ export default function WhatIDo({ locale }: { locale: Locale }) {
           </div>
 
           {/* Right: animated detail panel */}
-          <div className="relative min-h-[320px] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-sm">
-            <span className="pointer-events-none absolute -right-3 -top-6 select-none text-[120px] font-bold leading-none text-white/[0.035]">
+          <div className="surface spotlight relative min-h-[340px] overflow-hidden rounded-3xl p-10 backdrop-blur-sm">
+            <span className="pointer-events-none absolute -right-3 -top-6 select-none font-serif italic text-[160px] leading-none text-white/[0.04]">
               {String(active).padStart(2, "0")}
             </span>
 

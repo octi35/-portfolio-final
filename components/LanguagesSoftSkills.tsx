@@ -2,12 +2,14 @@
 
 import { motion } from "framer-motion";
 import { Languages, Sparkles } from "lucide-react";
+import SectionHeading, { Accent } from "@/components/ui/SectionHeading";
 import type { Locale } from "@/lib/i18n";
 
 const copy = {
   es: {
     eyebrow: "Cómo trabajo",
-    title: "Idiomas & Soft Skills",
+    titleA: "Idiomas &",
+    titleB: "soft skills",
     languagesTitle: "Idiomas",
     languagesIntro: "Trabajo cómodo en inglés con equipos y clientes del exterior.",
     languages: [
@@ -25,7 +27,8 @@ const copy = {
   },
   en: {
     eyebrow: "How I work",
-    title: "Languages & Soft Skills",
+    titleA: "Languages &",
+    titleB: "soft skills",
     languagesTitle: "Languages",
     languagesIntro: "Comfortable working in English with international teams and clients.",
     languages: [
@@ -50,26 +53,12 @@ export default function LanguagesSoftSkills({ locale }: { locale: Locale }) {
     <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="mb-10 sm:mb-14">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            viewport={{ once: true }}
-            className="text-gray-500 text-sm font-medium tracking-[0.2em] uppercase mb-3"
-          >
-            {t.eyebrow}
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            viewport={{ once: true }}
-            className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white"
-          >
-            {t.title}
-          </motion.h2>
-        </div>
+        <SectionHeading
+          index="04"
+          eyebrow={t.eyebrow}
+          title={<>{t.titleA} <Accent>{t.titleB}</Accent></>}
+          className="mb-12 sm:mb-16"
+        />
 
         <div className="grid gap-5 lg:grid-cols-2">
           {/* Languages */}
@@ -78,7 +67,7 @@ export default function LanguagesSoftSkills({ locale }: { locale: Locale }) {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             viewport={{ once: true }}
-            className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8 backdrop-blur-sm transition-colors duration-300 hover:border-white/25 hover:bg-white/[0.05]"
+            className="surface spotlight group relative overflow-hidden rounded-3xl p-7 sm:p-9 backdrop-blur-sm"
           >
             <span className="absolute inset-x-0 top-0 h-px scale-x-0 bg-gradient-to-r from-transparent via-white/60 to-transparent transition-transform duration-500 group-hover:scale-x-100" />
 
@@ -118,7 +107,7 @@ export default function LanguagesSoftSkills({ locale }: { locale: Locale }) {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             viewport={{ once: true }}
-            className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8 backdrop-blur-sm transition-colors duration-300 hover:border-white/25 hover:bg-white/[0.05]"
+            className="surface spotlight group relative overflow-hidden rounded-3xl p-7 sm:p-9 backdrop-blur-sm"
           >
             <span className="absolute inset-x-0 top-0 h-px scale-x-0 bg-gradient-to-r from-transparent via-white/60 to-transparent transition-transform duration-500 group-hover:scale-x-100" />
 
