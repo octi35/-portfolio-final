@@ -80,6 +80,32 @@ export const projects: Project[] = [
     repoUrl: "#",
   },
   {
+    id: 13,
+    title: {
+      es: "Belgrano – Estadio 3D y Venta de Entradas",
+      en: "Belgrano – 3D Stadium & Ticketing",
+    },
+    subtitle: {
+      es: "Estadio 3D + ticketing · React Three Fiber & Mercado Pago",
+      en: "3D stadium + ticketing · React Three Fiber & Mercado Pago",
+    },
+    category: { es: "Propuesta · Experiencia 3D", en: "Proposal · 3D experience" },
+    description: {
+      es: "Propuesta de sitio para el Club Atlético Belgrano que junta todo lo necesario para ir a la cancha alrededor del estadio: el Gigante de Alberdi recreado en 3D por código, con medidas calibradas con fotos de dron y OpenStreetMap, el barrio Alberdi alrededor, público, banderas, carteles LED animados, vistas TV / Tribuna / Cancha / Aérea y modos noche/día y lleno/vacío. El hincha toca una tribuna y ve precio, disponibilidad y si es ubicación libre o butaca numerada, mira la cancha desde su butaca en primera persona y compra entradas, abonos o la cuota social con Mercado Pago Checkout Pro y débito automático. El precio siempre lo calcula el servidor, las butacas se retienen mientras se paga, el webhook verifica la firma y cada entrada lleva un QR firmado con HMAC para el control de acceso. Suma noticias en vivo desde la web del club, fixture exportable a calendario, Mi cuenta con link mágico por email y 23 pruebas de UX automatizadas en PC y celular, con accesibilidad WCAG 2 A/AA.",
+      en: "Website proposal for Club Atlético Belgrano that brings everything a fan needs for match day together around the stadium itself: the Gigante de Alberdi rebuilt in 3D from code, with measurements calibrated against drone photos and OpenStreetMap, the surrounding Alberdi neighborhood, crowd, flags, animated LED boards, TV / Stand / Pitch / Aerial views and night/day and full/empty modes. Fans tap a stand to see price, availability and whether it's general admission or a numbered seat, look at the pitch from their seat in first person, and buy match tickets, season passes or membership with Mercado Pago Checkout Pro and recurring billing. Prices are always computed on the server, seats are held during checkout, the webhook verifies its signature and every ticket carries an HMAC-signed QR code for gate access. It adds live news from the club's website, a fixture list exportable to calendars, a passwordless account area via magic link, and 23 automated UX tests on desktop and mobile, including WCAG 2 A/AA accessibility.",
+    },
+    note: {
+      es: "Concepto de diseño no oficial, presentado al club. Los precios son los publicados por Belgrano y, sin credenciales de Mercado Pago, los pagos son simulados.",
+      en: "Unofficial design concept, pitched to the club. Prices are the ones Belgrano publishes, and without Mercado Pago credentials, payments are simulated.",
+    },
+    status: "In development",
+    tech: "React, TypeScript, Three.js, React Three Fiber, Vite, Tailwind CSS, Node.js, Mercado Pago, Zustand, Playwright, axe-core",
+    image: "/images/belgrano.jpg",
+    demoUrl: "https://github.com/octi35/belgrano-estadio-3d",
+    demoLabel: { es: "Ver repositorio en GitHub", en: "View repository on GitHub" },
+    repoUrl: "https://github.com/octi35/belgrano-estadio-3d",
+  },
+  {
     id: 3,
     title: {
       es: "Respondo – SaaS de Atención al Cliente con IA",
